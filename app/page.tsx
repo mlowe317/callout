@@ -11,6 +11,9 @@ export default function LandingPage() {
           <span className="text-xl font-bold">Callout</span>
         </div>
         <div className="flex items-center gap-4">
+          <Link href="/enterprise" className="text-sm text-slate-300 hover:text-white transition-colors">
+            Enterprise
+          </Link>
           <Link href="/login" className="text-sm text-slate-300 hover:text-white transition-colors">
             Sign In
           </Link>

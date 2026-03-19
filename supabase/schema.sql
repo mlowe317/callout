@@ -51,3 +51,22 @@ $$ language plpgsql;
 create trigger calls_updated_at
   before update on public.calls
   for each row execute procedure public.handle_updated_at();
+
+-- Enterprise inquiries table
+create table public.enterprise_inquiries (
+  id uuid default uuid_generate_v4() primary key,
+  name text not null,
+  email text not null,
+  company text not null,
+  title text,
+  team_size text not null,
+  use_case text not null,
+  message text,
+  created_at timestamptz default now() not null
+);
+
+alter table public.enterprise_inquiries enable row level security;
+
+create policy "Service role can insert enterprise inquiries"
+  on public.enterprise_inquiries for insert
+  with check (true);

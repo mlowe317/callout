@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Phone, LayoutDashboard, LogOut, History } from "lucide-react";
+import { Phone, LayoutDashboard, LogOut, History, UserCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import type { User } from "@supabase/supabase-js";
@@ -20,6 +20,7 @@ export default function Sidebar({ user }: { user: User }) {
   const links = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/calls", label: "Call History", icon: History },
+    { href: "/account", label: "Account", icon: UserCircle },
   ];
 
   return (
